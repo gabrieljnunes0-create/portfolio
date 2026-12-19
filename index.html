@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Gabriel Nunes</title>
+<meta name="claude:search" content="Portfólio de um analista de pricing com sete estudos de caso interativos: margens por cluster de loja, impacto da reforma tributária no preço, curva ABC de seminovos, análise preço-volume-mix com custo, modelo de precificação, monitor de competitividade e promoções e remarcação por validade. Cada caso traz gráficos e simuladores com dados fictícios, em preto e branco com verde floresta. Parecido com um site pessoal ou case book de analista de dados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+/* Identidade: preto e branco com verde floresta. Manrope em negrito nos títulos e números, linhas finas, sem sombras. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--ink2:light-dark(#555,#ababab);--ink3:light-dark(#737373,#8c8c8c);--gray:light-dark(#d4d4d4,#3d3d3d);--line:light-dark(#e5e5e5,#262626);--paper2:light-dark(#f5f5f5,#101010);--green:light-dark(#1f4d2e,#86b896);--green2:light-dark(#a9c6b1,#3d6e4b);--on:light-dark(#fff,#000);--forest:#1f4d2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}button,select,input{font:inherit;color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.eye{font-size:13px;font-weight:600;color:var(--green);margin-bottom:12px}
+.num{font-variant-numeric:tabular-nums}.small{font-size:13px;color:var(--ink3)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td,table.stack td.r{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}table.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink3)}table.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.top b{font-weight:700;letter-spacing:-.01em;flex:none}
+.top nav{display:flex;gap:2px}
+.top nav a{text-decoration:none;color:var(--ink2);padding:10px;font-size:15px}
+.top nav a:hover{color:var(--ink)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+</style>
+<header class="top">
+  <b>Gabriel Nunes</b>
+  <nav class="scroll" aria-label="Seções"><a href="#projetos">Projetos</a><a href="#ferramentas">Ferramentas</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:end}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hero h1{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.03em;line-height:1;padding-bottom:18px;border-bottom:2px solid var(--green);display:inline-block}
+.hero .lead{font-size:clamp(22px,2.2vw,28px);font-weight:600;line-height:1.3;letter-spacing:-.01em;margin-top:24px;max-width:18em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:none;cursor:pointer;text-decoration:none;font-size:15px;font-weight:600}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--green)}
+.price{margin:0;border-top:1px solid var(--ink);padding-top:14px}
+.price .big{font-size:clamp(100px,14vw,180px);font-weight:700;letter-spacing:-.04em;line-height:.8;margin:22px 0 30px}
+.price .big small{font-size:.2em;letter-spacing:0;margin-right:.35em;vertical-align:.3em;color:var(--ink2)}
+.pbar,.plab{display:flex}
+.pbar{height:64px}.pbar span{display:block}
+.plab div{font-size:13px;color:var(--ink2);padding:10px 8px 0 0;line-height:1.35}
+.plab b{display:block;font-weight:700;font-size:22px;color:var(--ink);letter-spacing:-.02em}
+</style>
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Gabriel Nunes</h1>
+      <p class="lead">Transformando história e dados em decisões.</p>
+      <div class="cta">
+        <a class="btn solid" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://www.linkedin.com/in/gabriel-nunes81100/" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="btn" type="button" data-copy="gabrieljnunes0@gmail.com">Copiar e-mail</button>
+      </div>
+    </div>
+    <figure class="price" aria-label="Exemplo de formação de preço: custo 6,05, tributos 1,98 e margem 1,94 somam 9,97">
+      <p class="big num"><small>R$</small>9,97</p>
+      <div class="pbar" aria-hidden="true"><span style="width:60.68%;background:var(--gray)"></span><span style="width:19.86%;background:var(--ink)"></span><span style="width:19.46%;background:var(--green)"></span></div>
+      <div class="plab num"><div style="width:60.68%"><b>6,05</b>custo líquido</div><div style="width:19.86%"><b>1,98</b>tributos</div><div style="width:19.46%"><b>1,94</b>margem</div></div>
+    </figure>
+  </div>
+</section>
+
+<style>
+.sec{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.025em;max-width:20em}
+.idx{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
+@media(min-width:700px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.idx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.idx a{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:14px 0;border-top:1px solid var(--ink);text-decoration:none}
+.idx a:hover span{color:var(--green)}
+.idx span{font-size:17px;font-weight:600}.idx em{font-style:normal;font-size:13px;color:var(--ink3)}
+</style>
+<section class="band" id="projetos" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eye">projetos</p>
+    <h2 class="sec">Sete projetos, do diagnóstico da margem ao preço publicado</h2>
+    <p class="small" style="margin-top:14px">Números, lojas e veículos desta página são fictícios. Métodos, regras e ferramentas são os que uso no trabalho.</p>
+    <ol class="idx">
+      <li><a href="#margens"><span>Revisão de Margens Objetivas</span><em>atacarejo</em></a></li>
+      <li><a href="#reforma"><span>Impacto da Reforma Tributária</span><em>atacarejo e seminovos</em></a></li>
+      <li><a href="#curva-abc"><span>Curva ABC de liquidez e volume</span><em>seminovos</em></a></li>
+      <li><a href="#pvm"><span>PVM: preço, volume, mix e custo</span><em>análise de margem</em></a></li>
+      <li><a href="#precificacao"><span>Modelo de precificação</span><em>seminovos</em></a></li>
+      <li><a href="#competitividade"><span>Monitor de competitividade e promoções</span><em>atacarejo</em></a></li>
+      <li><a href="#validade"><span>Brigada de Validade</span><em>atacarejo</em></a></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.case{border-top:1px solid var(--line)}
+.cg{display:grid;gap:clamp(28px,4vw,64px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.cg{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}.cg>div:last-child{position:sticky;top:84px;align-self:start}}
+.case h3{font-size:clamp(28px,3.2vw,40px);letter-spacing:-.025em}
+.case .lead{font-size:18px;line-height:1.5;margin-top:16px}
+.pts{margin:8px 0 0}
+.pts dt{font-size:13px;color:var(--ink3);margin-top:18px}
+.pts dd{margin:4px 0 0}
+.pts ul{margin:4px 0 0;padding-left:18px}.pts li{margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tags span{font-size:13px;border:1px solid var(--line);padding:5px 10px}
+details.code{margin-top:22px;border-top:1px solid var(--line)}
+details.code summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink2)}
+details.code summary:hover{color:var(--ink)}
+.cbar{display:flex;justify-content:flex-end;background:var(--paper2);padding:6px 6px 0}
+.cbar button{min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:13px}
+details.code pre{margin:0;padding:12px 16px 16px;background:var(--paper2);font:13px/1.6 "Cascadia Mono",Consolas,ui-monospace,Menlo,monospace;tab-size:4}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;cursor:pointer;font-size:15px;color:var(--ink2)}
+.seg button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--green)}
+.find{font-size:clamp(20px,2vw,25px);font-weight:600;line-height:1.3;margin:0 0 18px;letter-spacing:-.01em;min-height:1.3em}
+.view[hidden]{display:none}
+svg.ch{display:block;width:100%;overflow:visible;touch-action:manipulation}
+.ch text{font-size:13px;fill:var(--ink3);font-family:inherit}
+.note{font-size:13px;color:var(--ink3);margin-top:12px;max-width:62em}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px 14px;margin-bottom:22px}
+.form label{display:grid;gap:5px;font-size:13px;color:var(--ink2);align-content:start}
+.form input,.form select{font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);background:var(--bg);border-radius:0;width:100%}
+.form input[type=range]{padding:0;border:0;accent-color:var(--green)}
+.form input:focus,.form select:focus{border-color:var(--ink)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+.t th{font-weight:400;font-size:13px;color:var(--ink3);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+.t td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t .r{text-align:right;white-space:nowrap}
+.al{font-weight:700}.al::before{content:"● "}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hb span{font-size:15px}.hb b{font-weight:400;font-size:14px;color:var(--ink2);text-align:right}
+.hb i{grid-column:1/-1;display:block;height:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-bottom:12px}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;border-top:1px solid var(--ink)}
+.tiles div{padding:14px 14px 14px 0}
+.tiles p{font-size:13px;color:var(--ink3)}
+.tiles b{display:block;font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.tiles em{font-style:normal;font-size:13px;color:var(--ink2)}
+.tiles b.al::before{font-size:.45em;vertical-align:.35em}
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;max-width:260px;opacity:0;left:0;top:0}
+#tip.on{opacity:1}
+</style>
+
+<!-- ============================== 1. Revisão de Margens Objetivas -->
+<style>
+.mx{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px}
+.mh{font-size:13px;color:var(--ink3);padding:4px 6px 4px 0;align-self:end}
+.mx .mh.r{align-self:center}
+.mc{border:0;min-height:88px;padding:12px;text-align:left;cursor:pointer;display:grid;align-content:space-between;gap:8px}
+.mc b{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.02em}
+.mc span{font-size:13px}
+.mc.on{outline:2px solid var(--ink);outline-offset:-2px}
+</style>
+<article class="case band" id="margens">
+  <div class="wrap cg">
+    <div>
+      <p class="eye">atacarejo · margem e clusterização</p>
+      <h3>Revisão de Margens Objetivas</h3>
+      <p class="lead">Troquei a régua única de margem da rede por margens objetivas por cluster de loja e papel de categoria.</p>
+      <dl class="pts">
+        <dt>Problema</dt>
+        <dd>Cerca de 50 lojas com a mesma margem objetiva, sem considerar o público de cada uma nem a pressão da concorrência, e erros de preço com margem negativa difíceis de enxergar.</dd>
+        <dt>Como resolvi</dt>
+        <dd><ul>
+          <li>Score de público pela participação de marcas premium, mainstream e economy na venda de cada loja (classificação do dado de mercado com prioridade sobre a interna), com faixas por média ± desvio-padrão.</li>
+          <li>Score de competitividade pela pressão dos concorrentes no entorno de cada loja.</li>
+          <li>Matriz 3 × 3 com 9 clusters (A1 a C3) e margem objetiva por cluster e papel da categoria: destino, rotina, conveniência e sazonal.</li>
+          <li>Seis cenários de margem simulados, com IC calculado após expurgo das coletas fora de ±30% e preços na grade de arredondamento do ERP.</li>
+        </ul></dd>
+      </dl>
+      <p class="tags"><span>Power Query (M)</span><span>Power BI · DAX</span><span>SQL Oracle</span><span>Excel</span><span>TOTVS Consinco</span></p>
+      <details class="code"><summary>Ver código · expurgo de coletas e IC em Power Query</summary><div class="cbar"><button type="button" data-copy-code>Copiar</button></div><pre><code>let
+    Fonte = Coletas,
+    Agrupado = Table.Group(
+        Fonte,
+        {"Identificador Loja", "Identificador Produto"},
+        {
+            {"PrecoProprio", each List.Average([PrecoProprio]), type nullable number},
+            {"PrecoMercado", (t) =&gt;
+                let
+                    proprio = List.Average(t[PrecoProprio]),
+                    // expurgo: só coletas entre 70% e 130% do preço próprio
+                    validos = List.Select(
+                        List.RemoveNulls(t[PrecoConcorrente]),
+                        (p) =&gt; proprio &lt;&gt; null and p &gt;= proprio * 0.7 and p &lt;= proprio * 1.3
+                    )
+                in
+                    if List.IsEmpty(validos) then null else List.Median(validos),
+                type nullable number}
+        }
+    ),
+    IC = Table.AddColumn(Agrupado, "IC", each
+        if [PrecoMercado] = null then null
+        else [PrecoProprio] / [PrecoMercado] * 100,
+        type nullable number)
+in
+    IC</code></pre></details>
+    </div>
+    <div>
+      <div class="seg" id="m-seg" role="group" aria-label="Visão"><button type="button" data-v="lojas" aria-pressed="true">Lojas</button><button type="button" data-v="matriz" aria-pressed="false">Margem por cluster</button><button type="button" data-v="cen" aria-pressed="false">Cenários</button></div>
+      <h4 class="find" id="m-find" aria-live="polite"></h4>
+      <div class="view" data-v="lojas">
+        <svg class="ch" id="m-sc" role="img" aria-label="Dispersão das 48 lojas por score de público e de competitividade"></svg>
+        <p class="note">Cada ponto é uma loja. Linhas tracejadas: limites em média ± 0,5 desvio-padrão. Toque num quadrante para destacar o cluster.</p>
+      </div>
+      <div class="view" data-v="matriz" hidden>
+        <div class="seg" id="m-papel" role="group" aria-label="Papel da categoria"><button type="button" data-v="Destino" aria-pressed="false">Destino</button><button type="button" data-v="Rotina" aria-pressed="true">Rotina</button><button type="button" data-v="Conveniência" aria-pressed="false">Conveniência</button><button type="button" data-v="Sazonal" aria-pressed="false">Sazonal</button></div>
+        <div class="mx" id="m-mx"></div>
+        <p class="note">Margem objetiva = base do papel + ajuste de renda (A +2,0 · B 0 · C −1,5 p.p.) + ajuste de concorrência (alta −2,0 · média 0 · baixa +1,5 p.p.).</p>
+      </div>
+      <div class="view" data-v="cen" hidden>
+        <svg class="ch" id="m-tr" role="img" aria-label="Margem bruta e IC de cada cenário simulado"></svg>
+        <p class="note">IC = preço próprio ÷ preço do concorrente × 100. Acima de 100, a rede está mais cara que o mercado.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============================== 2. Reforma Tributária -->
+<style>
+.lad{border-top:1px solid var(--ink)}
+.rung{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rung span{font-size:15px;font-weight:600}.rung span small{display:block;font-size:13px;font-weight:400;color:var(--ink3)}
+.rung i{grid-column:1/-1;display:block;height:10px}
+.tt .bar{grid-column:1/-1;display:flex;height:10px;background:var(--paper2)}
+.tt .bar i{display:block;height:100%;grid-column:auto}
+.tt .d{grid-column:1/-1;font-size:14px;color:var(--ink2)}
+.tr{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:4px 14px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tr>span{color:var(--ink2);padding-top:2px}
+.tr.h{border-bottom:1px solid var(--ink);font-size:13px;color:var(--ink3);padding-top:0}
+.tb{display:flex;height:22px}.tb i{display:block;height:100%}
+.tr small{display:block;font-size:13px;color:var(--ink3);margin-top:4px;line-height:1.3}
+</style>
+<article class="case band" id="reforma">
+  <div class="wrap cg">
+    <div>
+      <p class="eye">atacarejo e seminovos · LC 214/2025</p>
+      <h3>Impacto da Reforma Tributária</h3>
+      <p class="lead">Mapeei como o IVA Dual (CBS + IBS) muda a formação de preço, SKU a SKU, e como a transição de 2026 a 2033 mexe na margem.</p>
+      <dl class="pts">
+        <dt>Problema</dt>
+        <dd>Saber, antes de 2027, quais produtos ficam mais caros ou mais baratos para a mesma margem, e como precificar em sete anos de convivência entre o sistema atual e o novo.</dd>
+        <dt>Como resolvi</dt>
+        <dd><ul>
+          <li>Classificação de cada NCM no tratamento da LC 214/2025: regime geral, redução de 60%, alíquota zero e Imposto Seletivo.</li>
+          <li>Simulador de formação de preço: hoje (ICMS e PIS/COFINS por dentro) contra a reforma (CBS e IBS por fora, com crédito amplo).</li>
+          <li>Transição ano a ano pela EC 132: teste em 2026, CBS no lugar do PIS/COFINS em 2027, IBS subindo de 10% a 40% entre 2029 e 2032 e fim do ICMS em 2033.</li>
+          <li>Em seminovos: o crédito presumido na compra de pessoa física (art. 171) faz o IBS/CBS pesar, na prática, sobre a margem.</li>
+        </ul></dd>
+      </dl>
+      <p class="tags"><span>Excel</span><span>SQL Oracle</span><span>Power Query (M)</span></p>
+    </div>
+    <div>
+      <div class="seg" id="r-seg" role="group" aria-label="Visão"><button type="button" data-v="trat" aria-pressed="true">Tratamentos</button><button type="button" data-v="trans" aria-pressed="false">Transição 2026–2033</button><button type="button" data-v="semi" aria-pressed="false">Seminovos</button></div>
+      <h4 class="find" id="r-find" aria-live="polite"></h4>
+      <div class="view" data-v="trat">
+        <div id="r-trat"></div>
+        <p class="note">As barras mostram a fração da alíquota cheia de CBS + IBS que cada tratamento paga.</p>
+      </div>
+      <div class="view" data-v="trans" hidden>
+        <p class="key"><span><i style="background:var(--gray)"></i>sistema atual</span><span><i style="background:var(--green)"></i>IVA Dual</span></p>
+        <div class="tr h"><span></span><span>federal</span><span>estadual e municipal</span></div>
+        <div id="r-trans"></div>
+        <p class="note">EC 132/2023 e LC 214/2025. Em 2026, CBS de 0,9% e IBS de 0,1% são de teste e compensáveis; em 2027 e 2028 o IBS fica em 0,1%.</p>
+      </div>
+      <div class="view" data-v="semi" hidden>
+        <div class="lad" id="r-semi"></div>
+        <p class="note">LC 214/2025, art. 171: quem está no regime regular e compra bem móvel usado de pessoa física não contribuinte (ou MEI) para revenda apropria crédito presumido de CBS e IBS sobre o valor da compra. Para veículos, compra e revenda se vinculam pelo RENAVAM (Decreto 12.955/2026, art. 258), com efeitos a partir de 2027.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============================== 3. Curva ABC -->
+<style>
+.amx{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px}
+.ac{border:1px solid var(--line);background:var(--bg);min-height:104px;padding:10px;text-align:left;cursor:pointer;display:grid;align-content:space-between;gap:6px}
+.ac b{font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1}
+.ac small{font-size:13px;color:var(--ink2);line-height:1.3}
+.ac.on{background:var(--green);border-color:var(--green);color:var(--on)}.ac.on small{color:var(--on)}
+.alist{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px}
+.alist span{color:var(--ink2)}.alist b{font-weight:400;color:var(--ink)}
+</style>
+<article class="case band" id="curva-abc">
+  <div class="wrap cg">
+    <div>
+      <p class="eye">seminovos · estoque e compra</p>
+      <h3>Curva ABC de liquidez e volume</h3>
+      <p class="lead">Classifiquei as famílias de veículos pelo que vendem (volume) e pela velocidade com que vendem (liquidez) para orientar compra, preço e aging.</p>
+      <dl class="pts">
+        <dt>Problema</dt>
+        <dd>Compra e preço decididos carro a carro, sem saber quais carros giram rápido e quais travam o estoque, e sem uma régua de liquidez para o modelo de precificação.</dd>
+        <dt>Como resolvi</dt>
+        <dd><ul>
+          <li>Curva ABC de volume pelo acumulado de unidades vendidas em 12 meses (cortes em 80% e 95%).</li>
+          <li>Curva ABC de liquidez pelos tercis de dias até a venda.</li>
+          <li>Matriz 3 × 3 com uma ação por quadrante, de "comprar com prioridade" a "evitar e liquidar".</li>
+          <li>A classe de liquidez alimenta a matriz aging × liquidez do modelo de precificação.</li>
+        </ul></dd>
+      </dl>
+      <p class="tags"><span>Python · pandas</span><span>SQL</span><span>Power BI</span></p>
+      <details class="code"><summary>Ver código · classificação ABC em Python</summary><div class="cbar"><button type="button" data-copy-code>Copiar</button></div><pre><code>import numpy as np
+import pandas as pd
+
+def curva_abc(df: pd.DataFrame) -&gt; pd.DataFrame:
+    df = df.sort_values("unidades", ascending=False).copy()
+    # participação acumulada ANTES do modelo: quem cruza os 80% ainda é A
+    acum = df["unidades"].cumsum().shift(fill_value=0) / df["unidades"].sum()
+    df["abc_volume"] = pd.cut(acum, [-0.01, 0.80, 0.95, 1.0], labels=list("ABC"))
+
+    t1, t2 = df["dias_para_vender"].quantile([1 / 3, 2 / 3])
+    df["abc_liquidez"] = pd.cut(df["dias_para_vender"],
+                                [-np.inf, t1, t2, np.inf], labels=list("ABC"))
+
+    df["quadrante"] = df["abc_volume"].astype(str) + df["abc_liquidez"].astype(str)
+    return df</code></pre></details>
+    </div>
+    <div>
+      <div class="seg" id="a-seg" role="group" aria-label="Visão"><button type="button" data-v="mx" aria-pressed="true">Matriz</button><button type="button" data-v="par" aria-pressed="false">Pareto</button></div>
+      <h4 class="find" id="a-find" aria-live="polite"></h4>
+      <div class="view" data-v="mx">
+        <div class="amx" id="a-mx"></div>
+        <div class="alist" id="a-list" aria-live="polite"></div>
+      </div>
+      <div class="view" data-v="par" hidden>
+        <svg class="ch" id="a-par" role="img" aria-label="Pareto de unidades vendidas por modelo com curva acumulada"></svg>
+        <p class="note">Barras: unidades por família em 12 meses (classe A em verde). Linha: participação acumulada.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============================== 4. PVM -->
+<article class="case band" id="pvm">
+  <div class="wrap cg">
+    <div>
+      <p class="eye">análise de margem · material para gestores</p>
+      <h3>PVM: preço, volume, mix e custo</h3>
+      <p class="lead">Separo quanto da variação da margem veio de preço, de custo, de volume e do mix, em linguagem de gestor.</p>
+      <dl class="pts">
+        <dt>Problema</dt>
+        <dd>A margem sobe ou cai e a conversa vira opinião: foi o preço? o custo? o volume? Faltava uma decomposição simples, que quem não é da área conseguisse acompanhar.</dd>
+        <dt>Como resolvi</dt>
+        <dd><ul>
+          <li>Efeito preço = ΔP × Q₀ e efeito custo = −ΔC × Q₀.</li>
+          <li>Efeito volume = ΔQ × margem unitária base (P₀ − C₀).</li>
+          <li>Efeito mix = (ΔP − ΔC) × ΔQ: o que preço e volume mexem juntos.</li>
+          <li>Material com cenários em sequência que isolam cada efeito antes do caso real, com tudo ao mesmo tempo.</li>
+        </ul></dd>
+      </dl>
+      <p class="tags"><span>Power BI · DAX</span><span>Excel</span></p>
+      <details class="code"><summary>Ver código · efeitos do PVM em DAX</summary><div class="cbar"><button type="button" data-copy-code>Copiar</button></div><pre><code>Efeito Preço =
+SUMX (
+    VALUES ( Produto[SKU] ),
+    ( [Preço Médio Atual] - [Preço Médio Base] ) * [Qtd Base]
+)
+
+Efeito Custo =
+SUMX (
+    VALUES ( Produto[SKU] ),
+    - ( [Custo Médio Atual] - [Custo Médio Base] ) * [Qtd Base]
+)
+
+Efeito Volume =
+SUMX (
+    VALUES ( Produto[SKU] ),
+    ( [Qtd Atual] - [Qtd Base] ) * ( [Preço Médio Base] - [Custo Médio Base] )
+)
+
+Efeito Mix =
+SUMX (
+    VALUES ( Produto[SKU] ),
+    ( ( [Preço Médio Atual] - [Preço Médio Base] )
+        - ( [Custo Médio Atual] - [Custo Médio Base] ) )
+        * ( [Qtd Atual] - [Qtd Base] )
+)</code></pre></details>
+    </div>
+    <div>
+      <div class="seg" id="p-scen" role="group" aria-label="Cenário"></div>
+      <h4 class="find" id="p-find" aria-live="polite"></h4>
+      <svg class="ch" id="p-wf" role="img" aria-label="Ponte da margem base até a margem atual"></svg>
+      <p class="note" id="p-note"></p>
+      <div class="scroll" style="margin-top:18px"><table class="t stack num"><thead><tr><th>SKU</th><th class="r">P₀</th><th class="r">P₁</th><th class="r">C₀</th><th class="r">C₁</th><th class="r">Q₀</th><th class="r">Q₁</th><th class="r">Δ margem</th></tr></thead><tbody id="p-tab"></tbody></table></div>
+      <p class="note">Margem bruta = (preço − custo) × quantidade. O eixo da ponte não começa em zero; barras vazadas são efeitos negativos.</p>
+    </div>
+  </div>
+</article>
+
+<!-- ============================== 5. Modelo de precificação -->
+<style>
+.flow{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.flow li{border-top:2px solid var(--ink);padding:12px 16px 0 0}
+.flow li:last-child{border-top-color:var(--green)}
+.flow b{display:block;font-weight:700;font-size:16px}
+.flow p{font-size:14px;color:var(--ink2);margin-top:4px}
+.mpm{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:3px;margin-top:26px;font-size:14px}
+.mpm div{padding:9px 8px}
+.mpm .c{text-align:center}
+.mpm .h{font-size:13px;color:var(--ink3);text-align:center;padding-bottom:4px}
+.mpm .hl{font-size:13px;color:var(--ink3)}
+</style>
+<article class="case band" id="precificacao">
+  <div class="wrap cg">
+    <div>
+      <p class="eye">seminovos · estruturação do pricing</p>
+      <h3>Modelo de precificação de seminovos</h3>
+      <p class="lead">Saí do preço definido caso a caso para um preço calculado: âncora de mercado, ajustes do carro e degraus de aging × liquidez, com trava de margem mínima.</p>
+      <dl class="pts">
+        <dt>Problema</dt>
+        <dd>O preço era definido na loja olhando FIPE e anúncios, sem margem mínima, e o aging só entrava na conversa quando o carro já estava parado.</dd>
+        <dt>Como resolvi</dt>
+        <dd><ul>
+          <li>Âncora na mediana dos anúncios do mesmo modelo, versão e ano.</li>
+          <li>Ajustes do veículo por quilometragem, cor e opcionais.</li>
+          <li>Matriz aging × liquidez: o preço desce em degraus conforme o tempo em estoque e a classe de liquidez da curva ABC.</li>
+          <li>Margem mínima viável por faixa de preço e liquidez como trava do modelo.</li>
+        </ul></dd>
+      </dl>
+      <p class="tags"><span>Excel</span><span>Python</span><span>Power BI</span></p>
+    </div>
+    <div>
+      <h4 class="find">O preço nasce da mediana de mercado e desce em degraus conforme o aging e a liquidez, até a trava de margem</h4>
+      <ol class="flow">
+        <li><b>Âncora de mercado</b><p>Mediana dos anúncios do mesmo modelo, versão e ano.</p></li>
+        <li><b>Ajustes do veículo</b><p>Quilometragem acima ou abaixo do esperado, cor e opcionais.</p></li>
+        <li><b>Aging × liquidez</b><p>Degrau de preço pelos dias em estoque e pela classe de liquidez.</p></li>
+        <li><b>Margem mínima</b><p>Trava que impede o preço de passar do piso viável.</p></li>
+      </ol>
+      <svg class="ch" id="mp-curve" role="img" aria-label="Preço em relação à âncora ao longo dos dias em estoque, por classe de liquidez"></svg>
+      <div class="mpm num" id="mp-mx"></div>
+      <p class="note">Ajuste sobre a âncora por faixa de aging e classe de liquidez. Percentuais ilustrativos; na liquidez C acima de 90 dias, a trava de margem segura o preço.</p>
+    </div>
+  </div>
+</article>
+
+<!-- ============================== 6. Monitor de IC -->
+<style>
+.lk{border:0;background:none;padding:0;text-align:left;cursor:pointer;min-height:28px;font-size:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lk:hover{text-decoration-color:var(--ink)}
+tr.sel td{background:var(--paper2)}tr.sel .lk{font-weight:700;text-decoration:none}
+.sub{display:block;font-size:13px;color:var(--ink3)}
+@media(max-width:600px){#p-scen{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#p-scen button{flex:none}}
+</style>
+<article class="case band" id="competitividade">
+  <div class="wrap cg">
+    <div>
+      <p class="eye">atacarejo · competitividade e promoções</p>
+      <h3>Monitor de competitividade e promoções</h3>
+      <p class="lead">Painel semanal que mostra onde a rede está cara ou barata contra o mercado, com e sem as promoções, pesando cada categoria pelo dado de mercado.</p>
+      <dl class="pts">
+        <dt>Problema</dt>
+        <dd>A curva ABC vinha da venda do ERP, que só enxerga a própria rede, o IC mudava conforme o período filtrado e as ofertas de encarte se misturavam ao preço regular.</dd>
+        <dt>Como resolvi</dt>
+        <dd><ul>
+          <li>IC = preço próprio ÷ preço do concorrente × 100, ponderado pelo dado de mercado.</li>
+          <li>Curva ABC calculada no dado de mercado, não na venda do ERP.</li>
+          <li>Preço regular e preço promocional lidos em separado, para a oferta pontual não esconder o posicionamento.</li>
+          <li>Janela travada nas últimas 4 semanas para todas as medidas de IC do relatório semanal.</li>
+          <li>Meta por papel de categoria (destino 98, rotina 100, sazonal 102, conveniência 104) e desvio em destaque.</li>
+        </ul></dd>
+      </dl>
+      <p class="tags"><span>Power BI · DAX</span><span>Power Query (M)</span></p>
+      <details class="code"><summary>Ver código · IC ponderado das últimas 4 semanas em DAX</summary><div class="cbar"><button type="button" data-copy-code>Copiar</button></div><pre><code>IC Ponderado 4s =
+VAR UltimaSemana =
+    CALCULATE ( MAX ( BasePrecos[SemanaIndex] ), REMOVEFILTERS ( Calendario ) )
+VAR Base =
+    CALCULATETABLE (
+        ADDCOLUMNS (
+            SUMMARIZE ( BasePrecos, Produto[EAN], Produto[Categoria] ),
+            "@IC", CALCULATE ( AVERAGE ( BasePrecos[IC] ) ),
+            "@Peso", CALCULATE ( SUM ( Mercado[VendaValor] ) )
+        ),
+        REMOVEFILTERS ( Calendario ),
+        Calendario[SemanaIndex] &gt; UltimaSemana - 4,
+        Calendario[SemanaIndex] &lt;= UltimaSemana
+    )
+-- só itens com IC entram no denominador: evita peso de linha em branco
+VAR ComIC = FILTER ( Base, NOT ISBLANK ( [@IC] ) )
+RETURN
+    DIVIDE ( SUMX ( ComIC, [@IC] * [@Peso] ), SUMX ( ComIC, [@Peso] ) )</code></pre></details>
+    </div>
+    <div>
+      <div class="seg" id="i-mode" role="group" aria-label="Preço considerado"><button type="button" data-v="reg" aria-pressed="true">Preço regular</button><button type="button" data-v="promo" aria-pressed="false">Com promoções</button></div>
+      <h4 class="find" id="i-find" aria-live="polite"></h4>
+      <svg class="ch" id="i-line" role="img" aria-label="IC semanal da série selecionada contra a meta"></svg>
+      <div class="scroll" style="margin-top:22px"><table class="t num"><thead><tr><th>Categoria · papel · curva</th><th class="r">IC 4 sem.</th><th class="r">Meta</th><th class="r">Desvio</th></tr></thead><tbody id="i-tab"></tbody></table></div>
+      <p class="note">Toque numa categoria para ver a série. ● acima da meta: a rede está mais cara que o pretendido. Com promoções, o IC usa o preço de oferta nas semanas em que a categoria estava em encarte.</p>
+    </div>
+  </div>
+</article>
+
+<!-- ============================== 7. Brigada de Validade -->
+<style>
+.reg{position:relative;padding-top:34px;padding-bottom:44px}
+.regb{display:flex;height:46px}
+.regb div{border-right:2px solid var(--bg);background:var(--paper2);font-size:13px;color:var(--ink2);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:0 2px}
+.regb div.on{background:var(--green);color:var(--on)}
+.regs{display:flex;font-size:13px;color:var(--ink3);margin-top:6px}
+.regs div{text-align:center}
+.mk{position:absolute;transform:translateX(-50%);font-size:13px;white-space:nowrap}
+.mk.lft{transform:none}.mk.rgt{transform:translateX(-100%)}
+.mk::after{content:"";position:absolute;left:50%;width:1px;background:var(--ink)}
+.mk.lft::after{left:0}.mk.rgt::after{left:auto;right:0}
+.mk.t{top:0}.mk.t::after{top:20px;height:22px}
+.mk.b{bottom:0}.mk.b::after{bottom:20px;height:24px;background:var(--ink3)}
+</style>
+<article class="case band" id="validade">
+  <div class="wrap cg">
+    <div>
+      <p class="eye">atacarejo · perdas</p>
+      <h3>Brigada de Validade</h3>
+      <p class="lead">Remarcação escalonada de produtos perto do vencimento, disparada antes que o estoque fique sem tempo de vender.</p>
+      <dl class="pts">
+        <dt>Problema</dt>
+        <dd>A remarcação de produtos perto do vencimento era tardia e no olho: o desconto chegava quando já não dava tempo de vender, e a sobra virava perda.</dd>
+        <dt>Como resolvi</dt>
+        <dd><ul>
+          <li>Faixas de desconto por dias até o vencimento: −10%, −20%, −35% e −50%.</li>
+          <li>Gatilho antecipado: se os dias de estoque (DDE) passam dos dias até vencer, o item pula para a faixa seguinte.</li>
+          <li>Preço final com terminação ,X7, sempre arredondado para baixo.</li>
+          <li>Lista por loja gerada no Power Query a partir de estoque, validade e giro.</li>
+        </ul></dd>
+      </dl>
+      <p class="tags"><span>Power Query (M)</span><span>Excel</span><span>TOTVS Consinco</span></p>
+    </div>
+    <div>
+      <div class="form">
+        <label for="bv-preco">Preço atual (R$)<input id="bv-preco" type="number" inputmode="decimal" step="0.01" min="0.01" value="12.90"></label>
+        <label for="bv-custo">Custo (R$)<input id="bv-custo" type="number" inputmode="decimal" step="0.01" min="0" value="7.60"></label>
+        <label for="bv-est">Estoque (un)<input id="bv-est" type="number" inputmode="numeric" step="1" min="0" value="240"></label>
+        <label for="bv-venda">Venda por dia (un)<input id="bv-venda" type="number" inputmode="decimal" step="0.5" min="0.1" value="9"></label>
+        <label for="bv-dias">Dias até vencer<input id="bv-dias" type="number" inputmode="numeric" step="1" min="-5" max="120" value="21"></label>
+      </div>
+      <h4 class="find" id="bv-find" aria-live="polite"></h4>
+      <div class="reg" id="bv-reg"></div>
+      <div class="tiles num" id="bv-tiles"></div>
+    </div>
+  </div>
+</article>
+
+<!-- ============================== Stack -->
+<style>
+.inv{background:var(--ink);color:var(--bg)}
+.inv .eye{color:var(--green2)}
+.st{margin-top:34px;display:grid}
+.st div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 32px;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+@media(min-width:760px){.st div{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+.st b{font-weight:700;font-size:24px;letter-spacing:-.02em}
+.st p{color:color-mix(in srgb,var(--bg) 78%,transparent);max-width:44em}
+</style>
+<section class="band inv" id="ferramentas">
+  <div class="wrap">
+    <p class="eye">ferramentas</p>
+    <h2 class="sec">O que uso no dia a dia e para quê</h2>
+    <div class="st">
+      <div><b>Painéis e indicadores</b><p>Modelos de dados e medidas para acompanhar competitividade, margem e efeitos de preço, volume, mix e custo, com janelas móveis e cenários por papel de categoria.</p></div>
+      <div><b>Tratamento e automação de dados</b><p>Rotinas que coletam preços da concorrência e dado de mercado, limpam outliers e cruzam tudo com custo, tributo e papel da categoria.</p></div>
+      <div><b>Consultas a banco de dados</b><p>Extração de preço, margem objetiva e histórico de alterações direto do ERP, para auditoria e para alimentar os painéis.</p></div>
+      <div><b>Programação e simulação</b><p>Simulações de preço e margem por cluster, curvas ABC e coleta de preços por integração.</p></div>
+      <div><b>Planilhas e simuladores</b><p>Modelos de formação de preço, da reforma tributária e de cenários de margem para decisão com a diretoria.</p></div>
+      <div><b>ERP</b><p>Usuário-chave: cadastro de preços e promoções, grade de arredondamento, motor de precificação e validação de regras de negócio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== Trajetória -->
+<style>
+.xp{margin-top:36px;border-top:1px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
+@media(min-width:860px){.job{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}}
+.job .co b{display:block;font-weight:700;font-size:20px;letter-spacing:-.01em;line-height:1.25}
+.job .co span{display:block;font-size:13px;color:var(--ink3);margin-top:4px}
+.role+.role{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.role h4{font-size:18px;letter-spacing:-.01em}
+.role .dt{font-size:13px;color:var(--ink2);margin:3px 0 8px}
+.role ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px;max-width:62em}
+.role li{margin:5px 0}
+.role details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--ink2)}
+.atual .co b::after{content:" ●";color:var(--green);font-size:.6em;vertical-align:.3em}
+.edu{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;margin-top:40px}
+@media(min-width:860px){.edu{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}}
+.edu>p{font-size:13px;color:var(--ink3)}
+.edu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px}
+.edu li{border-top:1px solid var(--line);padding:12px 0}
+.edu li b{display:block;font-weight:600}.edu li span{font-size:13px;color:var(--ink3)}
+</style>
+<section class="band" id="trajetoria">
+  <div class="wrap">
+    <p class="eye">trajetória</p>
+    <h2 class="sec">Do armazém ao Pricing</h2>
+    <div class="xp">
+      <div class="job atual">
+        <div class="co"><b>Empresa de seminovos</b><span>Salvador, BA · tempo integral</span></div>
+        <div class="role">
+          <h4>Analista de Pricing</h4>
+          <p class="dt">nov/2026 – atual</p>
+          <ul>
+            <li>Estruturação da área de Pricing em operação de seminovos: processos, indicadores e ferramentas de apoio à decisão comercial.</li>
+            <li>Algoritmo de precificação de veículos com base em dados de mercado, giro de estoque e margem-alvo, padronizando a formação de preços.</li>
+            <li>Análise de preço, volume, mix e margem (PVM), identificando os principais ofensores e direcionadores de resultado.</li>
+            <li>Curva ABC por liquidez, volume e margem para gestão do estoque e priorização de ações de preço.</li>
+            <li>Ferramenta de análise para a compra de seminovos, com base em preço de mercado, liquidez e margem esperada.</li>
+          </ul>
+          <details><summary>Ver todas as atividades</summary><ul>
+            <li>Monitoramento contínuo de margem e rentabilidade, com identificação de desvios e acompanhamento da execução da política de preços.</li>
+            <li>Análise de competitividade de preços frente ao mercado, avaliando posicionamento e impacto em volume e margem.</li>
+            <li>Relatórios gerenciais e dashboards analíticos (Power BI, Excel e SQL) para acompanhamento dos indicadores de pricing.</li>
+          </ul></details>
+        </div>
+      </div>
+      <div class="job">
+        <div class="co"><b>Rede de atacarejo</b><span>Salvador, BA · tempo integral</span></div>
+        <div class="role">
+          <h4>Analista de Pricing</h4>
+          <p class="dt">ago/2025 – out/2026 · 1 ano e 3 meses</p>
+          <ul>
+            <li>Condução do Projeto de Revisão de Margens Objetivas, que elevou em 1 p.p. a margem das vendas sem promoção: revisão de 1.200 subgrupos, clusterização de cerca de 50 lojas por perfil de público e pressão competitiva e padronização das embalagens de atacado.</li>
+            <li>Monitoramento das margens objetivas e da rentabilidade com análises de PVM, curva ABC e itens com margem negativa.</li>
+            <li>Análise de competitividade com base em pesquisas de mercado e acompanhamento do Índice de Competitividade (IC).</li>
+            <li>Usuário-chave do ERP TOTVS Linha Consinco: mapeamento de melhorias, validação de regras de negócio, testes funcionais e demandas junto à TI.</li>
+          </ul>
+          <details><summary>Ver todas as atividades</summary><ul>
+            <li>Relatórios gerenciais e dashboards (Power BI, Excel e SQL) de venda, margem e competitividade, para acompanhar a execução de preços e a aderência à política de pricing.</li>
+            <li>Investigação e correção de anomalias de preços, custos, impostos e margens, garantindo a integridade das bases no ERP.</li>
+            <li>Consultas SQL (Oracle), modelos de dados e automações em Power Query e Python, com ganho de eficiência e escala nas análises.</li>
+          </ul></details>
+        </div>
+      </div>
+      <div class="job">
+        <div class="co"><b>Rede de supermercados</b><span>Dias d'Ávila, BA · tempo integral · 4 anos e 1 mês</span></div>
+        <div>
+          <div class="role">
+            <h4>Assistente Comercial Sênior</h4>
+            <p class="dt">abr/2025 – ago/2025 · 5 meses</p>
+            <ul>
+              <li>Precificação de mais de 2.500 SKUs, rebaixas de preço e lançamento de promoções.</li>
+              <li>Acompanhamento de verbas promocionais e análise de compras e vendas para aproveitar créditos fiscais e manter a margem saudável da central de negócios.</li>
+              <li>Criação dos POPs do setor comercial e suporte a assistentes de compras e compradores.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <h4>Assistente Comercial Júnior</h4>
+            <p class="dt">dez/2022 – mar/2025 · 2 anos e 4 meses</p>
+            <ul>
+              <li>Key User na implantação do Consinco nos setores comercial e logística: testes, validação de processos, melhorias e treinamento das equipes.</li>
+              <li>Pedidos, acordos comerciais, contratos e controle de verbas; lançamento de ofertas e encartes.</li>
+              <li>Ações de clube de promoções com ferramentas de CRM e inteligência de mercado; relatórios e dashboards em Excel e Power BI.</li>
+            </ul>
+            <details><summary>Ver todas as atividades</summary><ul>
+              <li>Acompanhamento de entregas, tratativas de notas e suporte à logística no recebimento das cargas (sistemas RMS e Consinco).</li>
+              <li>Lançamento de avarias e negociação para diminuir perdas.</li>
+              <li>Suporte às lojas, com abertura e acompanhamento de pedidos com entrega loja a loja.</li>
+              <li>Planejamento de ações promocionais digitais e de encarte, com artes de comunicação interna no Canva.</li>
+              <li>Gestão de tempo e produtividade com Trello e Notion.</li>
+            </ul></details>
+          </div>
+          <div class="role">
+            <h4>Auxiliar de Logística</h4>
+            <p class="dt">jun/2022 – dez/2022 · 7 meses</p>
+            <ul>
+              <li>Notas fiscais, MDF-e, boletos, romaneios e mapas de carga.</li>
+              <li>Expedição (picking, crossdocking, conferência), gestão de estoque e inventário geral e rotativo.</li>
+              <li>Relatórios de metas de inbound e outbound e de cargas a expedir; controle de limite de crédito de clientes.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <h4>Auxiliar de Depósito</h4>
+            <p class="dt">ago/2021 – jun/2022 · 11 meses</p>
+            <ul>
+              <li>Separação de pedidos, conferência e carregamento de cargas, organização de estoque e área de crossdocking.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="edu">
+      <p>formação</p>
+      <ul><li><b>Ciências Econômicas</b><span>Unijorge · em curso</span></li></ul>
+    </div>
+    <div class="edu" style="margin-top:28px">
+      <p>licenças e certificações</p>
+      <ul>
+        <li><b>Pricing · Gestão Estratégica de Preços</b><span>Udemy · jul/2025</span></li>
+        <li><b>Microsoft Power BI Professional</b><span>Udemy · jun/2024</span></li>
+        <li><b>Analista de Logística</b><span>Udemy · jun/2024</span></li>
+        <li><b>Planejamento e Organização Pessoal no Trabalho</b><span>Enap · jun/2023</span></li>
+        <li><b>Gestão do Tempo e Produtividade</b><span>Enap · jun/2023</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== Contato -->
+<style>
+.ct{background:var(--forest);color:#fff}
+.ct .eye{color:#cfe0d4}
+.ct h2{color:#fff}
+.cl{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:34px}
+@media(min-width:760px){.cl{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}}
+.cl div{border-top:1px solid rgba(255,255,255,.35);padding:16px 0 20px}
+.cl p{font-size:13px;color:#cfe0d4}
+.cl a,.cl span{display:block;font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-.01em;margin:4px 0 12px;overflow-wrap:anywhere;color:#fff}
+.cl button{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.6);background:none;color:#fff;cursor:pointer;font-size:14px;margin:0 6px 6px 0}
+.cl button:hover{border-color:#fff}
+.ct :focus-visible{outline-color:#fff}
+.foot{margin-top:56px;font-size:13px;color:#cfe0d4}
+</style>
+<section class="band ct" id="contato">
+  <div class="wrap">
+    <p class="eye">contato</p>
+    <h2 class="sec">Vamos conversar sobre preço e margem</h2>
+    <div class="cl">
+      <div><p>e-mail</p><a href="mailto:gabrieljnunes0@gmail.com">gabrieljnunes0@gmail.com</a><button type="button" data-copy="gabrieljnunes0@gmail.com">Copiar e-mail</button></div>
+      <div><p>telefone</p><span class="num">(71) 99680-0595</span><span class="num">(71) 99389-4708</span><button type="button" data-copy="(71) 99680-0595">Copiar 1º número</button><button type="button" data-copy="(71) 99389-4708">Copiar 2º número</button></div>
+      <div><p>LinkedIn</p><a href="https://www.linkedin.com/in/gabriel-nunes81100/" target="_blank" rel="noopener">linkedin.com/in/gabriel-nunes81100</a></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const D = {"lojas":[{"id":"L01","reg":"Capital","sp":49.9,"sc":65.3,"cl":"B1"},{"id":"L02","reg":"Capital","sp":87.1,"sc":79.9,"cl":"A1"},{"id":"L03","reg":"Capital","sp":69.5,"sc":77.3,"cl":"A1"},{"id":"L04","reg":"Capital","sp":57.7,"sc":96.0,"cl":"B1"},{"id":"L05","reg":"Capital","sp":65.6,"sc":64.5,"cl":"A1"},{"id":"L06","reg":"Capital","sp":73.3,"sc":61.7,"cl":"A2"},{"id":"L07","reg":"Capital","sp":64.6,"sc":68.4,"cl":"A1"},{"id":"L08","reg":"Capital","sp":47.5,"sc":61.9,"cl":"B2"},{"id":"L09","reg":"Capital","sp":96.0,"sc":77.5,"cl":"A1"},{"id":"L10","reg":"Capital","sp":59.2,"sc":74.2,"cl":"B1"},{"id":"L11","reg":"Capital","sp":57.3,"sc":63.5,"cl":"B1"},{"id":"L12","reg":"Capital","sp":71.1,"sc":67.9,"cl":"A1"},{"id":"L13","reg":"Capital","sp":59.4,"sc":47.9,"cl":"B2"},{"id":"L14","reg":"Capital","sp":61.0,"sc":69.2,"cl":"A1"},{"id":"L15","reg":"Capital","sp":56.5,"sc":59.3,"cl":"B2"},{"id":"L16","reg":"Capital","sp":96.0,"sc":86.2,"cl":"A1"},{"id":"L17","reg":"Região metropolitana","sp":60.4,"sc":63.0,"cl":"A1"},{"id":"L18","reg":"Região metropolitana","sp":43.5,"sc":56.1,"cl":"B2"},{"id":"L19","reg":"Região metropolitana","sp":54.2,"sc":51.5,"cl":"B2"},{"id":"L20","reg":"Região metropolitana","sp":60.4,"sc":51.7,"cl":"A2"},{"id":"L21","reg":"Região metropolitana","sp":42.3,"sc":65.2,"cl":"C1"},{"id":"L22","reg":"Região metropolitana","sp":46.8,"sc":32.5,"cl":"B3"},{"id":"L23","reg":"Região metropolitana","sp":41.7,"sc":50.5,"cl":"C2"},{"id":"L24","reg":"Região metropolitana","sp":62.7,"sc":63.1,"cl":"A1"},{"id":"L25","reg":"Região metropolitana","sp":61.6,"sc":51.3,"cl":"A2"},{"id":"L26","reg":"Região metropolitana","sp":45.5,"sc":65.5,"cl":"B1"},{"id":"L27","reg":"Interior","sp":34.1,"sc":38.9,"cl":"C3"},{"id":"L28","reg":"Interior","sp":44.7,"sc":45.0,"cl":"B3"},{"id":"L29","reg":"Interior","sp":32.3,"sc":37.7,"cl":"C3"},{"id":"L30","reg":"Interior","sp":44.8,"sc":37.3,"cl":"B3"},{"id":"L31","reg":"Interior","sp":49.8,"sc":53.6,"cl":"B2"},{"id":"L32","reg":"Interior","sp":45.7,"sc":49.5,"cl":"B2"},{"id":"L33","reg":"Interior","sp":34.0,"sc":45.2,"cl":"C3"},{"id":"L34","reg":"Interior","sp":40.1,"sc":60.4,"cl":"C2"},{"id":"L35","reg":"Interior","sp":29.3,"sc":37.4,"cl":"C3"},{"id":"L36","reg":"Interior","sp":46.6,"sc":36.7,"cl":"B3"},{"id":"L37","reg":"Interior","sp":29.6,"sc":42.7,"cl":"C3"},{"id":"L38","reg":"Interior","sp":39.9,"sc":47.9,"cl":"C2"},{"id":"L39","reg":"Interior","sp":47.8,"sc":32.4,"cl":"B3"},{"id":"L40","reg":"Interior","sp":31.0,"sc":37.8,"cl":"C3"},{"id":"L41","reg":"Outro estado","sp":17.7,"sc":54.0,"cl":"C2"},{"id":"L42","reg":"Outro estado","sp":50.5,"sc":35.6,"cl":"B3"},{"id":"L43","reg":"Outro estado","sp":60.3,"sc":39.5,"cl":"A3"},{"id":"L44","reg":"Outro estado","sp":45.6,"sc":29.3,"cl":"B3"},{"id":"L45","reg":"Outro estado","sp":30.2,"sc":55.5,"cl":"C2"},{"id":"L46","reg":"Outro estado","sp":45.6,"sc":52.0,"cl":"B2"},{"id":"L47","reg":"Outro estado","sp":34.7,"sc":63.3,"cl":"C1"},{"id":"L48","reg":"Outro estado","sp":48.5,"sc":39.4,"cl":"B3"}],"lim":{"sp":[43.3,59.7],"sc":[47.4,62.7]},"contCluster":{"A1":10,"B2":8,"B3":8,"C3":6,"B1":5,"C2":5,"A2":3,"C1":2,"A3":1},"abc":[{"modelo":"Família A","un":446,"dias":24,"ticket":72000,"vol":"A","liq":"A","acum":0.2025},{"modelo":"Família B","un":310,"dias":26,"ticket":70000,"vol":"A","liq":"A","acum":0.3433},{"modelo":"Família C","un":236,"dias":31,"ticket":68000,"vol":"A","liq":"B","acum":0.4505},{"modelo":"Família D","un":178,"dias":27,"ticket":78000,"vol":"A","liq":"A","acum":0.5313},{"modelo":"Família E","un":120,"dias":19,"ticket":98000,"vol":"A","liq":"A","acum":0.5858},{"modelo":"Família F","un":115,"dias":33,"ticket":82000,"vol":"A","liq":"B","acum":0.6381},{"modelo":"Família G","un":99,"dias":29,"ticket":52000,"vol":"A","liq":"B","acum":0.683},{"modelo":"Família H","un":76,"dias":30,"ticket":50000,"vol":"A","liq":"B","acum":0.7175},{"modelo":"Família I","un":67,"dias":28,"ticket":118000,"vol":"A","liq":"B","acum":0.748},{"modelo":"Família J","un":64,"dias":48,"ticket":112000,"vol":"A","liq":"C","acum":0.777},{"modelo":"Família K","un":56,"dias":52,"ticket":105000,"vol":"A","liq":"C","acum":0.8025},{"modelo":"Família L","un":47,"dias":32,"ticket":110000,"vol":"B","liq":"B","acum":0.8238},{"modelo":"Família M","un":43,"dias":37,"ticket":148000,"vol":"B","liq":"C","acum":0.8433},{"modelo":"Família N","un":42,"dias":22,"ticket":128000,"vol":"B","liq":"A","acum":0.8624},{"modelo":"Família O","un":39,"dias":25,"ticket":125000,"vol":"B","liq":"A","acum":0.8801},{"modelo":"Família P","un":32,"dias":18,"ticket":238000,"vol":"B","liq":"A","acum":0.8946},{"modelo":"Família Q","un":30,"dias":30,"ticket":138000,"vol":"B","liq":"B","acum":0.9083},{"modelo":"Família R","un":29,"dias":58,"ticket":86000,"vol":"B","liq":"C","acum":0.9214},{"modelo":"Família S","un":26,"dias":26,"ticket":210000,"vol":"B","liq":"A","acum":0.9332},{"modelo":"Família T","un":26,"dias":62,"ticket":78000,"vol":"B","liq":"C","acum":0.945},{"modelo":"Família U","un":25,"dias":71,"ticket":102000,"vol":"B","liq":"C","acum":0.9564},{"modelo":"Família V","un":22,"dias":66,"ticket":58000,"vol":"C","liq":"C","acum":0.9664},{"modelo":"Família W","un":19,"dias":52,"ticket":182000,"vol":"C","liq":"C","acum":0.975},{"modelo":"Família X","un":19,"dias":78,"ticket":212000,"vol":"C","liq":"C","acum":0.9837},{"modelo":"Família Y","un":18,"dias":28,"ticket":82000,"vol":"C","liq":"B","acum":0.9918},{"modelo":"Família Z","un":18,"dias":24,"ticket":298000,"vol":"C","liq":"A","acum":1.0}],"cortesLiq":[27.3,35.7],"ic":{"semanas":["S40","S41","S42","S43","S44","S45","S46","S47","S48","S49","S50","S51"],"cats":[{"cat":"Mercearia básica","papel":"Destino","sh":0.22,"curva":"A","meta":98,"s":[97.5,96.5,97.0,96.2,97.5,97.0,96.7,96.8,97.5,97.0,96.9,96.5]},{"cat":"Carnes e aves","papel":"Destino","sh":0.14,"curva":"A","meta":98,"s":[97.0,97.3,98.0,98.0,98.3,98.3,98.5,98.2,99.2,98.8,98.6,99.5]},{"cat":"Laticínios e frios","papel":"Destino","sh":0.11,"curva":"A","meta":98,"s":[97.7,97.8,97.4,98.3,97.6,98.3,98.0,97.2,96.9,97.6,98.1,97.6]},{"cat":"Bebidas não alcoólicas","papel":"Rotina","sh":0.09,"curva":"A","meta":100,"s":[99.3,99.7,99.3,99.4,99.1,99.2,99.4,99.2,99.4,99.2,99.0,99.3]},{"cat":"Limpeza","papel":"Rotina","sh":0.09,"curva":"A","meta":100,"s":[98.7,98.8,98.6,98.9,98.4,98.3,98.4,98.4,98.9,98.7,99.4,98.7]},{"cat":"Bebidas alcoólicas","papel":"Rotina","sh":0.08,"curva":"A","meta":100,"s":[99.7,99.5,99.1,99.8,99.0,99.3,98.7,99.6,99.3,100.3,100.1,99.0]},{"cat":"Higiene e beleza","papel":"Rotina","sh":0.08,"curva":"A","meta":100,"s":[99.5,100.2,100.3,99.2,100.3,100.7,100.3,101.0,101.1,100.7,101.3,101.7]},{"cat":"Biscoitos e snacks","papel":"Conveniência","sh":0.07,"curva":"B","meta":104,"s":[102.6,102.5,103.1,102.6,102.5,102.6,103.0,102.9,102.9,103.0,102.9,103.1]},{"cat":"Hortifrúti","papel":"Destino","sh":0.05,"curva":"B","meta":98,"s":[97.0,96.5,97.4,96.7,97.2,96.1,97.5,97.1,96.7,97.0,96.7,96.5]},{"cat":"Pet","papel":"Conveniência","sh":0.04,"curva":"B","meta":104,"s":[103.0,102.4,102.8,103.2,102.6,102.6,103.8,102.5,103.2,102.9,102.6,102.5]},{"cat":"Bazar e utilidades","papel":"Sazonal","sh":0.03,"curva":"C","meta":102,"s":[100.8,100.6,100.8,100.6,100.8,101.0,101.3,100.5,101.5,101.3,101.6,101.3]}],"total":[98.71,98.56,98.76,98.63,98.83,98.81,98.84,98.74,99.09,99.01,99.07,98.95],"metaTotal":99.5}};
+
+/* ---------- utilitários */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const nf = (v, d = 0) => Number(v).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const brl = (v, d = 2) => (v < 0 ? '−' : '') + 'R$ ' + nf(Math.abs(v), d);
+const sg = (v, d = 1, suf = '') => (v > 0.00001 ? '+' : v < -0.00001 ? '−' : '') + nf(Math.abs(v), d) + suf;
+const sbrl = (v, d = 0) => (v > 0.5 ? '+' : v < -0.5 ? '−' : '') + 'R$ ' + nf(Math.abs(v), d);
+const kbrl = v => Math.abs(v) >= 10000 ? 'R$ ' + nf(v / 1000, 1) + ' mil' : brl(v, 0);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = id => { const v = parseFloat(String($('#' + id).value).replace(',', '.')); return Number.isFinite(v) ? v : 0; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+const tip = document.createElement('div');
+tip.id = 'tip';
+document.body.appendChild(tip);
+const showTip = (html, e) => {
+  tip.innerHTML = html;
+  tip.classList.add('on');
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
+  const y = e.clientY - tip.offsetHeight - 12;
+  tip.style.left = Math.max(8, x) + 'px';
+  tip.style.top = (y < 8 ? e.clientY + 18 : y) + 'px';
+};
+const hideTip = () => tip.classList.remove('on');
+
+function seg(el, cb) {
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]');
+    if (!b || !el.contains(b)) return;
+    $$('button[data-v]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    cb(b.dataset.v);
+  });
+}
+function views(root, v) { $$('.view', root).forEach(x => { x.hidden = x.dataset.v !== v; }); }
+function onSize(svg, fn) {
+  const run = () => { const w = svg.clientWidth; if (w > 40) fn(w); };
+  const ro = new ResizeObserver(run);
+  ro.observe(svg);
+  return run;
+}
+function paint(svg, w, h, s) { svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h); svg.innerHTML = s; }
+
+/* ---------- 1. Revisão de Margens Objetivas */
+const M = { cl: 'B2', papel: 'Rotina', v: 'lojas' };
+const mBase = { Destino: 14, Rotina: 21, 'Conveniência': 29, Sazonal: 25 };
+const rAdj = { A: 2, B: 0, C: -1.5 }, cAdj = { 1: -2, 2: 0, 3: 1.5 };
+const rNome = { A: 'renda alta', B: 'renda média', C: 'renda baixa' };
+const cNome = { 1: 'concorrência alta', 2: 'concorrência média', 3: 'concorrência baixa' };
+const mVal = (papel, cl) => mBase[papel] + rAdj[cl[0]] + cAdj[cl[1]];
+const scen = [
+  { n: 'Atual · régua única', ic: 101.4, m: 18.2, k: 'atual', a: 'start' },
+  { n: 'Margem objetiva por cluster', ic: 101.9, m: 19.6, k: 'sel', a: 'start' },
+  { n: 'Média da concorrência', ic: 100.4, m: 18.8, a: 'end' },
+  { n: 'Moda', ic: 100.9, m: 19.3, a: 'end' },
+  { n: 'Alternativa', ic: 102.6, m: 19.1, a: 'start' },
+  { n: 'Mínima', ic: 98.8, m: 17.1, a: 'start' },
+  { n: 'Máxima', ic: 105.0, m: 21.0, a: 'end' },
+];
+
+const drawSc = onSize($('#m-sc'), w => {
+  const h = 350, L = 34, R = 10, T = 30, B = 46;
+  const X = v => L + v / 100 * (w - L - R), Y = v => T + (1 - v / 100) * (h - T - B);
+  const [slo, shi] = D.lim.sp, [clo, chi] = D.lim.sc;
+  let s = '';
+  const xr = [[chi, 100, '1'], [clo, chi, '2'], [0, clo, '3']], yr = [[shi, 100, 'A'], [slo, shi, 'B'], [0, slo, 'C']];
+  yr.forEach(([y0, y1, r]) => xr.forEach(([x0, x1, c]) => {
+    const id = r + c, on = id === M.cl;
+    s += `<rect data-cl="${id}" x="${X(x0)}" y="${Y(y1)}" width="${X(x1) - X(x0)}" height="${Y(y0) - Y(y1)}" style="fill:${on ? 'var(--paper2)' : 'transparent'};cursor:pointer"/>`;
+    s += `<text x="${(X(x0) + X(x1)) / 2}" y="${Y(y1) + 18}" text-anchor="middle" pointer-events="none" style="fill:${on ? 'var(--green)' : 'var(--ink3)'};font-weight:${on ? 700 : 400}">${id}</text>`;
+  }));
+  [clo, chi].forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${Y(0)}" stroke="var(--ink3)" stroke-dasharray="3 4" pointer-events="none"/>`; });
+  [slo, shi].forEach(v => { s += `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ink3)" stroke-dasharray="3 4" pointer-events="none"/>`; });
+  s += `<line x1="${L}" x2="${w - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;
+  [0, 50, 100].forEach(t => { s += `<text x="${X(t)}" y="${h - B + 20}" text-anchor="middle">${t}</text><text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`; });
+  D.lojas.forEach((l, i) => {
+    const on = l.cl === M.cl;
+    s += `<circle data-i="${i}" cx="${X(l.sc)}" cy="${Y(l.sp)}" r="${on ? 6 : 4.5}" style="fill:${on ? 'var(--green)' : 'var(--gray)'};cursor:pointer"/>`;
+  });
+  s += `<text x="${w - R}" y="${h - 4}" text-anchor="end">competitividade → mais concorrência</text><text x="${L}" y="${T - 14}">↑ público · maior renda</text>`;
+  paint($('#m-sc'), w, h, s);
+});
+$('#m-sc').addEventListener('click', e => {
+  const c = e.target.closest('circle'), r = e.target.closest('[data-cl]');
+  const cl = c ? D.lojas[+c.dataset.i].cl : r ? r.dataset.cl : null;
+  if (cl) { M.cl = cl; drawSc(); drawMx(); mFind(); }
+});
+$('#m-sc').addEventListener('pointermove', e => {
+  const c = e.target.closest('circle');
+  if (!c) return hideTip();
+  const l = D.lojas[+c.dataset.i];
+  showTip(`<b>${esc(l.id)}</b> · ${esc(l.reg)} · ${esc(l.cl)}<br>público ${nf(l.sp, 1)} · competitividade ${nf(l.sc, 1)}`, e);
+});
+$('#m-sc').addEventListener('pointerleave', hideTip);
+
+function drawMx() {
+  const vals = [];
+  'ABC'.split('').forEach(r => '123'.split('').forEach(c => vals.push(mVal(M.papel, r + c))));
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  let s = '<div></div>' + ['concorrência alta', 'média', 'baixa'].map(t => `<div class="mh">${t}</div>`).join('');
+  'ABC'.split('').forEach(r => {
+    s += `<div class="mh r">${r === 'A' ? 'renda alta' : r === 'B' ? 'média' : 'baixa'}</div>`;
+    '123'.split('').forEach(c => {
+      const id = r + c, v = mVal(M.papel, id), k = Math.round(10 + (v - lo) / (hi - lo || 1) * 75), n = D.contCluster[id] || 0;
+      s += `<button type="button" class="mc${id === M.cl ? ' on' : ''}" data-cl="${id}" style="background:color-mix(in srgb,var(--green) ${k}%,var(--bg));color:${k > 48 ? 'var(--on)' : 'var(--ink)'}"><b class="num">${nf(v, 1)}%</b><span>${id} · ${n} loja${n === 1 ? '' : 's'}</span></button>`;
+    });
+  });
+  $('#m-mx').innerHTML = s;
+}
+$('#m-mx').addEventListener('click', e => {
+  const b = e.target.closest('[data-cl]');
+  if (b) { M.cl = b.dataset.cl; drawMx(); drawSc(); mFind(); }
+});
+
+const drawTr = onSize($('#m-tr'), w => {
+  const h = 330, L = 46, R = 14, T = 18, B = 44;
+  const x0 = 98, x1 = 106, y0 = 16.5, y1 = 21.5;
+  const X = v => L + (v - x0) / (x1 - x0) * (w - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (h - T - B);
+  let s = '';
+  [17, 18, 19, 20, 21].forEach(t => { s += `<line x1="${L}" x2="${w - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end">${t}%</text>`; });
+  [98, 100, 102, 104, 106].forEach(t => { s += `<text x="${X(t)}" y="${h - B + 20}" text-anchor="middle">${t}</text>`; });
+  s += `<line x1="${X(100)}" x2="${X(100)}" y1="${T}" y2="${h - B}" stroke="var(--ink3)" stroke-dasharray="3 4"/>`;
+  s += `<text x="${w - R}" y="${h - 4}" text-anchor="end">IC → mais caro que o mercado</text><text x="${L}" y="${T - 4}">margem bruta</text>`;
+  scen.forEach(p => {
+    const cx = X(p.ic), cy = Y(p.m), dx = p.a === 'end' ? -12 : 12;
+    const st = p.k === 'sel' ? 'fill:var(--green)' : p.k === 'atual' ? 'fill:var(--bg);stroke:var(--ink);stroke-width:1.5' : 'fill:var(--ink)';
+    s += `<circle cx="${cx}" cy="${cy}" r="${p.k === 'sel' ? 8 : 5}" style="${st}"/>`;
+    s += `<text x="${cx + dx}" y="${cy + 4}" text-anchor="${p.a}" style="fill:${p.k === 'sel' ? 'var(--green)' : 'var(--ink)'};font-weight:${p.k === 'sel' ? 700 : 400}">${p.n} · ${nf(p.m, 1)}%</text>`;
+  });
+  paint($('#m-tr'), w, h, s);
+});
+
+function mFind() {
+  let t = '';
+  if (M.v === 'lojas') {
+    const n = D.contCluster[M.cl] || 0;
+    t = `${M.cl} reúne ${n} das ${D.lojas.length} lojas: ${rNome[M.cl[0]]} e ${cNome[M.cl[1]]}`;
+  } else if (M.v === 'matriz') {
+    const lo = mVal(M.papel, 'C1'), hi = mVal(M.papel, 'A3');
+    t = `Em ${M.papel.toLowerCase()}, a margem objetiva vai de ${nf(lo, 1)}% no C1 a ${nf(hi, 1)}% no A3`;
+  } else {
+    const a = scen[0], b = scen[1];
+    t = `Na simulação, a margem por cluster rende ${sg(b.m - a.m, 1)} p.p. com o IC só ${nf(b.ic - a.ic, 1)} pt acima do atual`;
+  }
+  $('#m-find').textContent = t;
+}
+seg($('#m-seg'), v => { M.v = v; views($('#margens'), v); mFind(); });
+seg($('#m-papel'), v => { M.papel = v; drawMx(); mFind(); });
+
+/* ---------- 2. Reforma Tributária */
+const R = { v: 'trat' };
+const tratRows = [
+  ['Regime geral', 1, '100%', 'Alíquota cheia de CBS + IBS, com crédito do imposto pago em toda a cadeia.'],
+  ['Redução de 60%', 0.4, '40%', 'Paga 40% da alíquota cheia; vale para os itens listados nos anexos da lei.'],
+  ['Alíquota zero', 0, '0%', 'Cesta básica nacional e hortifrúti saem sem CBS e IBS na venda.'],
+  ['Imposto Seletivo', 1, '100% + IS', 'Tributo extra, somado ao IVA, sobre produtos prejudiciais à saúde, como bebidas alcoólicas e açucaradas.'],
+];
+$('#r-trat').innerHTML = tratRows.map(([n, f, lab, d], i) => `<div class="hb tt"><span>${n}</span><b class="num">${lab}</b><div class="bar"><i style="width:${f / 1.2 * 100}%;background:var(--green)"></i>${i === 3 ? '<i style="width:12%;background:var(--ink)"></i>' : ''}</div><p class="d">${d}</p></div>`).join('');
+const trans = [[2026, 0, 0, 'PIS/COFINS · teste CBS 0,9%', 'ICMS/ISS · teste IBS 0,1%'], [2027, 1, 0, 'CBS', 'ICMS/ISS · IBS 0,1%'], [2028, 1, 0, 'CBS', 'ICMS/ISS · IBS 0,1%'], [2029, 1, 0.1, 'CBS', 'ICMS/ISS 90% · IBS 10%'], [2030, 1, 0.2, 'CBS', 'ICMS/ISS 80% · IBS 20%'], [2031, 1, 0.3, 'CBS', 'ICMS/ISS 70% · IBS 30%'], [2032, 1, 0.4, 'CBS', 'ICMS/ISS 60% · IBS 40%'], [2033, 1, 1, 'CBS', 'IBS · fim do ICMS e do ISS']];
+const tbar = f => `<div class="tb">${f < 1 ? `<i style="width:${(1 - f) * 100}%;background:var(--gray)"></i>` : ''}${f > 0 ? `<i style="width:${f * 100}%;background:var(--green)"></i>` : ''}</div>`;
+$('#r-trans').innerHTML = trans.map(([y, fe, es, lf, le]) => `<div class="tr"><span class="num">${y}</span><div>${tbar(fe)}<small>${lf}</small></div><div>${tbar(es)}<small>${le}</small></div></div>`).join('');
+$('#r-semi').innerHTML = [
+  ['Venda', 'CBS e IBS incidem sobre o valor da venda', 0, 100, 'var(--ink)'],
+  ['Compra de pessoa física', 'gera crédito presumido com a mesma alíquota', 0, 82, 'var(--gray)'],
+  ['Margem', 'na prática, é o que fica tributado', 82, 18, 'var(--green)'],
+].map(([n, d, o, w, c]) => `<div class="rung"><span>${n}<small>${d}</small></span><b></b><i style="margin-left:${o}%;width:${w}%;background:${c}"></i></div>`).join('');
+const rTxt = { trat: 'Quatro tratamentos definem quanto de CBS e IBS entra no preço de cada NCM', trans: 'Sete anos de convivência: a CBS entra inteira em 2027 e o IBS sobe aos poucos até 2033', semi: 'Em seminovos, o crédito presumido na compra faz o IVA pesar sobre a margem, não sobre o preço' };
+function rFind() { $('#r-find').textContent = rTxt[R.v]; }
+seg($('#r-seg'), v => { R.v = v; views($('#reforma'), v); rFind(); });
+
+/* ---------- 3. Curva ABC */
+const A = { q: 'AA', v: 'mx' };
+const acoes = { AA: 'Comprar com prioridade e segurar preço', AB: 'Comprar e acompanhar o giro', AC: 'Vende muito, mas devagar: rever preço de compra', BA: 'Ampliar a compra', BB: 'Manter', BC: 'Comprar só com desconto', CA: 'Nicho que gira: comprar na oportunidade', CB: 'Comprar sob demanda', CC: 'Evitar e liquidar o estoque' };
+const [c1, c2] = D.cortesLiq;
+const liqLab = { A: `liquidez A · até ${Math.floor(c1)} dias`, B: `B · ${Math.floor(c1) + 1} a ${Math.floor(c2)} dias`, C: `C · ${Math.floor(c2) + 1} dias ou mais` };
+function drawAbc() {
+  let s = '<div></div>' + 'ABC'.split('').map(l => `<div class="mh">${liqLab[l]}</div>`).join('');
+  'ABC'.split('').forEach(vv => {
+    s += `<div class="mh r">${vv === 'A' ? 'volume A' : vv}</div>`;
+    'ABC'.split('').forEach(l => {
+      const q = vv + l, n = D.abc.filter(a => a.vol === vv && a.liq === l).length;
+      s += `<button type="button" class="ac${q === A.q ? ' on' : ''}" data-q="${q}"><b class="num">${n}</b><small>${q} · ${acoes[q]}</small></button>`;
+    });
+  });
+  $('#a-mx').innerHTML = s;
+  const lst = D.abc.filter(a => a.vol + a.liq === A.q);
+  $('#a-list').innerHTML = lst.length ? lst.map(a => `<span><b>${esc(a.modelo)}</b> · ${nf(a.un)} un · ${a.dias} dias</span>`).join('') : '<span>Nenhum modelo neste quadrante.</span>';
+}
+$('#a-mx').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) { A.q = b.dataset.q; drawAbc(); } });
+
+const drawPar = onSize($('#a-par'), w => {
+  const h = 300, L = 40, R2 = 44, T = 22, B = 30, n = D.abc.length, bw = (w - L - R2) / n, maxU = D.abc[0].un;
+  const Yu = v => T + (1 - v / maxU) * (h - T - B), Yp = p => T + (1 - p) * (h - T - B);
+  let s = '';
+  [0.8, 0.95].forEach(p => { s += `<line x1="${L}" x2="${w - R2}" y1="${Yp(p)}" y2="${Yp(p)}" stroke="var(--ink3)" stroke-dasharray="3 4"/><text x="${w - R2 + 6}" y="${Yp(p) + 4}">${nf(p * 100)}%</text>`; });
+  [0, Math.round(maxU / 2), maxU].forEach(t => { s += `<text x="${L - 8}" y="${Yu(t) + 4}" text-anchor="end">${nf(t)}</text>`; });
+  D.abc.forEach((a, i) => { s += `<rect data-i="${i}" x="${L + i * bw + bw * 0.12}" y="${Yu(a.un)}" width="${Math.max(bw * 0.76, 1)}" height="${h - B - Yu(a.un)}" style="fill:${a.vol === 'A' ? 'var(--green)' : 'var(--gray)'}"/>`; });
+  s += `<polyline fill="none" stroke="var(--ink)" stroke-width="1.5" points="${D.abc.map((a, i) => `${L + i * bw + bw / 2},${Yp(a.acum)}`).join(' ')}"/>`;
+  const nA = D.abc.filter(a => a.vol === 'A').length, nB = D.abc.filter(a => a.vol === 'B').length;
+  [nA, nA + nB].forEach(k => { const x = L + k * bw; s += `<line x1="${x}" x2="${x}" y1="${T}" y2="${h - B}" stroke="var(--line)"/>`; });
+  [[0, nA, 'A'], [nA, nA + nB, 'B'], [nA + nB, n, 'C']].forEach(([k0, k1, l]) => { s += `<text x="${L + (k0 + k1) / 2 * bw}" y="${T - 8}" text-anchor="middle" style="fill:${l === 'A' ? 'var(--green)' : 'var(--ink3)'}">classe ${l}</text>`; });
+  s += `<line x1="${L}" x2="${w - R2}" y1="${h - B}" y2="${h - B}" stroke="var(--line)"/>`;
+  s += `<text x="${L}" y="${h - 8}">${esc(D.abc[0].modelo)}</text><text x="${w - R2}" y="${h - 8}" text-anchor="end">${esc(D.abc[n - 1].modelo)}</text>`;
+  paint($('#a-par'), w, h, s);
+});
+$('#a-par').addEventListener('pointermove', e => {
+  const r = e.target.closest('rect');
+  if (!r) return hideTip();
+  const a = D.abc[+r.dataset.i];
+  showTip(`<b>${esc(a.modelo)}</b><br>${nf(a.un)} un · ${a.dias} dias · ${a.vol}${a.liq}<br>acumulado ${nf(a.acum * 100, 1)}%`, e);
+});
+$('#a-par').addEventListener('pointerleave', hideTip);
+
+function aFind() {
+  const nA = D.abc.filter(a => a.vol === 'A').length, nAA = D.abc.filter(a => a.vol === 'A' && a.liq === 'A').length;
+  $('#a-find').textContent = A.v === 'mx'
+    ? `${nA} das ${D.abc.length} famílias fazem 80% do volume; ${nAA} delas vendem em até ${Math.floor(c1)} dias`
+    : `A ${esc(D.abc[0].modelo)} sozinha responde por ${nf(D.abc[0].acum * 100, 0)}% das unidades vendidas no ano`;
+}
+seg($('#a-seg'), v => { A.v = v; views($('#curva-abc'), v); aFind(); });
+addEventListener('claude:export', e => e.detail?.setRows?.('#a-list', D.abc.map(a => ({ Família: a.modelo, Unidades: a.un, 'Dias para vender': a.dias, 'Classe volume': a.vol, 'Classe liquidez': a.liq, Quadrante: a.vol + a.liq }))));
+
+/* ---------- 4. PVM */
+const cafe = 'Café 500 g';
+const PV = [
+  { n: 'Só preço', s: [[cafe, 18, 19.8, 12, 12, 1000, 1000]], t: 'Preço sobe 10% e nada mais muda: toda a variação é efeito preço.' },
+  { n: 'Só custo', s: [[cafe, 18, 18, 12, 13.2, 1000, 1000]], t: 'Custo sobe 10% sem repasse: a margem perde o aumento inteiro.' },
+  { n: 'Só volume', s: [[cafe, 18, 18, 12, 12, 1000, 1150]], t: 'Mesmo preço e custo, 15% mais unidades: o volume entra pela margem unitária base.' },
+  { n: 'Preço e volume sobem', s: [[cafe, 18, 19.8, 12, 12, 1000, 1150]], t: 'Os dois sobem e aparece o mix: o aumento de preço também vale para as unidades a mais.' },
+  { n: 'Preço sobe, volume cai', s: [[cafe, 18, 19.8, 12, 12, 1000, 900]], t: 'Elasticidade em ação: parte do ganho de preço some com a queda de volume.' },
+  { n: 'Promoção', s: [[cafe, 18, 16.2, 12, 12, 1000, 1300]], t: 'Preço 10% menor e volume 30% maior: o volume paga o desconto, mas o mix fica negativo.' },
+  { n: 'Repasse de custo', s: [[cafe, 18, 19.2, 12, 13.2, 1000, 950]], t: 'O custo sobe R$ 1,20 e o preço repassa tudo: a margem unitária se mantém, mas o volume menor custa caro.' },
+  { n: 'Caso real', s: [['Café 500 g', 18.00, 19.40, 12.60, 13.70, 1000, 940], ['Arroz 5 kg', 24.90, 23.90, 19.90, 19.40, 1600, 1820], ['Óleo 900 ml', 7.49, 7.99, 5.80, 6.30, 2400, 2300], ['Leite 1 L', 4.79, 4.99, 3.95, 4.05, 5200, 5500]], t: 'Quatro SKUs com preço, custo e volume mudando ao mesmo tempo.' },
+];
+const P = { i: 7 };
+$('#p-scen').innerHTML = PV.map((c, i) => `<button type="button" data-v="${i}" aria-pressed="${i === P.i}">${c.n}</button>`).join('');
+function pvm(s) {
+  const m0 = s.reduce((a, [, p0, , c0, , q0]) => a + (p0 - c0) * q0, 0);
+  const m1 = s.reduce((a, [, , p1, , c1, , q1]) => a + (p1 - c1) * q1, 0);
+  const ep = s.reduce((a, [, p0, p1, , , q0]) => a + (p1 - p0) * q0, 0);
+  const ec = s.reduce((a, [, , , c0, c1, q0]) => a - (c1 - c0) * q0, 0);
+  const ev = s.reduce((a, [, p0, , c0, , q0, q1]) => a + (q1 - q0) * (p0 - c0), 0);
+  const em = s.reduce((a, [, p0, p1, c0, c1, q0, q1]) => a + ((p1 - p0) - (c1 - c0)) * (q1 - q0), 0);
+  return { m0, m1, eff: [['Preço', ep], ['Custo', ec], ['Volume', ev], ['Mix', em]] };
+}
+const drawPvm = onSize($('#p-wf'), w => {
+  const { m0, m1, eff } = pvm(PV[P.i].s);
+  const h = 310, L = 4, R3 = 4, T = 30, B = 46;
+  const bars = [{ n: ['Margem', 'base'], a: m0, b: m0, k: 'tot' }];
+  let run = m0;
+  eff.forEach(([n, v]) => { bars.push({ n: [n], a: run, b: run + v, v, k: v >= 0 ? 'pos' : 'neg' }); run += v; });
+  bars.push({ n: ['Margem', 'atual'], a: m1, b: m1, k: 'tot' });
+  const ends = bars.flatMap(b => [b.a, b.b]);
+  const lo = Math.min(...ends), hi = Math.max(...ends), span = (hi - lo) || hi * 0.1 || 1;
+  const yMin = lo - span * 0.7, yMax = hi + span * 0.12;
+  const Y = v => T + (1 - (v - yMin) / (yMax - yMin)) * (h - T - B);
+  const n = bars.length, bw = (w - L - R3) / n, compact = w < 620;
+  let s = `<line x1="${L}" x2="${w - R3}" y1="${h - B}" y2="${h - B}" stroke="var(--line)"/>`;
+  bars.forEach((b, i) => {
+    const x = L + i * bw + bw * 0.18, ww = bw * 0.64;
+    const top = b.k === 'tot' ? Y(b.b) : Y(Math.max(b.a, b.b));
+    const bot = b.k === 'tot' ? h - B : Y(Math.min(b.a, b.b));
+    const st = b.k === 'tot' ? 'fill:var(--ink)' : b.k === 'pos' ? 'fill:var(--green)' : 'fill:var(--bg);stroke:var(--ink);stroke-width:1.5';
+    s += `<rect x="${x}" y="${top}" width="${ww}" height="${Math.max(bot - top, 1.5)}" style="${st}"/>`;
+    const lab = b.k === 'tot' ? (compact ? kbrl(b.b) : brl(b.b, 0)) : (compact && Math.abs(b.v) >= 1000 ? (b.v > 0 ? '+' : '−') + nf(Math.abs(b.v) / 1000, 1) + ' mil' : sbrl(b.v, 0));
+    s += `<text x="${x + ww / 2}" y="${top - 9}" text-anchor="middle" style="fill:var(--ink)">${lab}</text>`;
+    b.n.forEach((ln, j) => { s += `<text x="${x + ww / 2}" y="${h - B + 20 + j * 16}" text-anchor="middle">${ln}</text>`; });
+    if (i < n - 1) { const yv = Y(b.b); s += `<line x1="${x + ww}" x2="${L + (i + 1) * bw + bw * 0.18}" y1="${yv}" y2="${yv}" stroke="var(--ink3)" stroke-dasharray="2 3"/>`; }
+  });
+  paint($('#p-wf'), w, h, s);
+});
+function drawPvmAll() {
+  const sc = PV[P.i], { m0, m1, eff } = pvm(sc.s);
+  $('#p-tab').innerHTML = sc.s.map(([n, p0, p1, c0, c1, q0, q1]) => `<tr><td>${esc(n)}</td><td class="r">${nf(p0, 2)}</td><td class="r">${nf(p1, 2)}</td><td class="r">${nf(c0, 2)}</td><td class="r">${nf(c1, 2)}</td><td class="r">${nf(q0)}</td><td class="r">${nf(q1)}</td><td class="r">${sbrl((p1 - c1) * q1 - (p0 - c0) * q0)}</td></tr>`).join('');
+  $('#p-note').textContent = sc.t;
+  $('#p-find').textContent = `Margem ${sbrl(m1 - m0)} (${sg((m1 / m0 - 1) * 100, 1, '%')}): ` + eff.map(([k, v]) => `${k.toLowerCase()} ${sbrl(v)}`).join(', ');
+  drawPvm();
+}
+seg($('#p-scen'), v => { P.i = +v; drawPvmAll(); });
+
+/* ---------- 5. Modelo de precificação */
+const agB = ['0–30 dias', '31–60', '61–90', '91+'];
+const matAdj = [[0.015, 0, -0.01], [0, -0.015, -0.03], [-0.02, -0.035, -0.05], [-0.035, -0.055, -0.08]];
+const PISO = -0.06;
+{
+  const vals = matAdj.flat(), lo = Math.min(...vals), hi = Math.max(...vals);
+  let s = '<div></div>' + ['A', 'B', 'C'].map(l => `<div class="h">liquidez ${l}</div>`).join('');
+  agB.forEach((b, r) => {
+    s += `<div class="hl">${b}</div>` + [0, 1, 2].map(c => { const v = matAdj[r][c], k = Math.round(6 + (hi - v) / (hi - lo) * 70); return `<div class="c" style="background:color-mix(in srgb,var(--green) ${k}%,var(--bg));color:${k > 48 ? 'var(--on)' : 'var(--ink)'}">${sg(v * 100, 1, '%')}${v < PISO ? ' · trava' : ''}</div>`; }).join('');
+  });
+  $('#mp-mx').innerHTML = s;
+}
+const drawCurve = onSize($('#mp-curve'), w => {
+  const h = 280, L = 44, R5 = 84, T = 16, B = 34, x1 = 120;
+  const X = d => L + d / x1 * (w - L - R5), Y = v => T + (1 - (v + 0.1) / 0.13) * (h - T - B);
+  let s = '';
+  [0.02, 0, -0.04, -0.08].forEach(v => { s += `<line x1="${L}" x2="${w - R5}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${sg(v * 100, 0, '%')}</text>`; });
+  [0, 30, 60, 90, 120].forEach(d => { s += `<text x="${X(d)}" y="${h - B + 20}" text-anchor="middle">${d}</text>`; });
+  s += `<text x="${w - R5}" y="${h - 2}" text-anchor="end">dias em estoque</text><text x="${L}" y="${T - 4}">preço vs. âncora</text>`;
+  s += `<line x1="${L}" x2="${w - R5}" y1="${Y(PISO)}" y2="${Y(PISO)}" stroke="var(--ink3)" stroke-dasharray="4 4"/><text x="${L + 6}" y="${Y(PISO) - 7}">trava de margem mínima</text>`;
+  const cores = ['var(--green)', 'var(--ink)', 'var(--ink3)'];
+  [0, 1, 2].forEach(c => {
+    const pts = []; [[0, 30], [30, 60], [60, 90], [90, 120]].forEach(([a, b], r) => { const v = Math.max(matAdj[r][c], PISO); pts.push(`${X(a)},${Y(v)}`, `${X(b)},${Y(v)}`); });
+    s += `<polyline fill="none" stroke="${cores[c]}" stroke-width="${c === 0 ? 2.5 : 1.75}" points="${pts.join(' ')}"/>`;
+  });
+  let prev = -Infinity;
+  [0, 1, 2].forEach(c => { const y = Math.max(Y(Math.max(matAdj[3][c], PISO)) + 4, prev + 16); prev = y; s += `<text x="${w - R5 + 8}" y="${y}" style="fill:${cores[c]};font-weight:700">liquidez ${'ABC'[c]}</text>`; });
+  paint($('#mp-curve'), w, h, s);
+});
+
+/* ---------- 6. Monitor de IC */
+const I = { sel: -1, mode: 'reg' };
+const promoD = (ci, k) => ((k * 5 + ci * 3) % 4 === 0) ? 1.2 + ((ci + k) % 3) * 0.6 : 0;
+const catSer = ci => I.mode === 'reg' ? D.ic.cats[ci].s : D.ic.cats[ci].s.map((v, k) => +(v - promoD(ci, k)).toFixed(2));
+const totSer = () => { const w = D.ic.cats.reduce((a, c) => a + c.sh, 0); return D.ic.semanas.map((_, k) => D.ic.cats.reduce((a, c, ci) => a + catSer(ci)[k] * c.sh, 0) / w); };
+const mean4 = s => s.slice(-4).reduce((a, b) => a + b, 0) / 4;
+const icSer = () => I.sel < 0 ? { n: 'Total ponderado', s: totSer(), meta: D.ic.metaTotal } : { n: D.ic.cats[I.sel].cat, s: catSer(I.sel), meta: D.ic.cats[I.sel].meta };
+const drawIc = onSize($('#i-line'), w => {
+  const { s, meta } = icSer(), n = s.length, m4 = mean4(s), al = m4 > meta;
+  const h = 270, L = 40, R4 = 70, T = 14, B = 32;
+  const lo = Math.floor(Math.min(...s, meta) - 0.6), hi = Math.ceil(Math.max(...s, meta) + 0.6);
+  const X = i => L + i / (n - 1) * (w - L - R4), Y = v => T + (1 - (v - lo) / (hi - lo)) * (h - T - B);
+  let g = `<rect x="${X(n - 4) - 8}" y="${T}" width="${X(n - 1) - X(n - 4) + 16}" height="${h - T - B}" style="fill:var(--paper2)"/>`;
+  const step = hi - lo > 6 ? 2 : 1;
+  for (let t = lo; t <= hi; t += step) g += `<text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`;
+  g += `<line x1="${L}" x2="${w - R4}" y1="${h - B}" y2="${h - B}" stroke="var(--line)"/>`;
+  g += `<line x1="${L}" x2="${w - R4}" y1="${Y(meta)}" y2="${Y(meta)}" stroke="var(--ink3)" stroke-dasharray="4 4"/><text x="${w - R4 + 8}" y="${Y(meta) + 4}">meta ${nf(meta, meta % 1 ? 1 : 0)}</text>`;
+  D.ic.semanas.forEach((wk, i) => { if (i % 2 === 1 || w > 640) g += `<text x="${X(i)}" y="${h - B + 20}" text-anchor="middle">${wk}</text>`; });
+  g += `<polyline fill="none" stroke="var(--green)" stroke-width="2" points="${s.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}"/>`;
+  s.forEach((v, i) => { if (i >= n - 4) g += `<circle cx="${X(i)}" cy="${Y(v)}" r="${al ? 4.5 : 3.5}" style="fill:${al ? 'var(--ink)' : 'var(--green)'}"/>`; });
+  const ly = Math.abs(Y(s[n - 1]) - Y(meta)) < 16 ? Y(s[n - 1]) + (s[n - 1] > meta ? -14 : 18) : Y(s[n - 1]) + 4;
+  g += `<text x="${w - R4 + 8}" y="${ly}" style="fill:var(--ink);font-weight:${al ? 700 : 400}">${nf(s[n - 1], 1)}</text>`;
+  g += `<text x="${X(n - 4) - 2}" y="${h - B - 8}">últimas 4 semanas</text>`;
+  paint($('#i-line'), w, h, g);
+});
+function drawIcTab() {
+  const rows = [{ i: -1, cat: 'Total ponderado', papel: '—', curva: '—', ic: mean4(totSer()), meta: D.ic.metaTotal }, ...D.ic.cats.map((c, i) => ({ i, cat: c.cat, papel: c.papel, curva: c.curva, ic: mean4(catSer(i)), meta: c.meta }))];
+  $('#i-tab').innerHTML = rows.map(r => { const d = r.ic - r.meta, al = d > 0; return `<tr class="${r.i === I.sel ? 'sel' : ''}"><td><button type="button" class="lk" data-i="${r.i}">${esc(r.cat)}</button><small class="sub">${r.i < 0 ? 'peso pelo dado de mercado' : esc(r.papel.toLowerCase()) + ' · curva ' + esc(r.curva)}</small></td><td class="r">${nf(r.ic, 1)}</td><td class="r">${nf(r.meta, r.meta % 1 ? 1 : 0)}</td><td class="r${al ? ' al' : ''}">${sg(d, 1)}</td></tr>`; }).join('');
+  const { n, s, meta } = icSer(), m4 = mean4(s), d = m4 - meta;
+  const k = D.ic.cats.filter((c, i) => mean4(catSer(i)) > c.meta).length;
+  $('#i-find').textContent = I.sel < 0
+    ? `${I.mode === 'reg' ? 'Preço regular' : 'Com promoções'}: IC de ${nf(m4, 1)} nas últimas 4 semanas, ${nf(Math.abs(d), 1)} pt ${d > 0 ? 'acima' : 'abaixo'} da meta; ${k} categorias passam do alvo`
+    : `${n}: IC de ${nf(m4, 1)} em 4 semanas, ${nf(Math.abs(d), 1)} pt ${d > 0 ? 'acima' : 'abaixo'} da meta de ${nf(meta, 0)}`;
+}
+$('#i-tab').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { I.sel = +b.dataset.i; drawIcTab(); drawIc(); } });
+
+seg($('#i-mode'), v => { I.mode = v; drawIcTab(); drawIc(); });
+
+/* ---------- 7. Brigada de Validade */
+const BV = [{ a: 31, b: 45, d: 0.10 }, { a: 16, b: 30, d: 0.20 }, { a: 8, b: 15, d: 0.35 }, { a: 1, b: 7, d: 0.50 }];
+const x7 = p => { const c = Math.floor(p * 100 + 1e-6); return (c - (((c - 7) % 10) + 10) % 10) / 100; };
+const regSeg = [{ l: 'monitorar', a: 46, b: 60 }, { l: '−10%', a: 31, b: 45 }, { l: '−20%', a: 16, b: 30 }, { l: '−35%', a: 8, b: 15 }, { l: '−50%', a: 1, b: 7 }, { l: 'perda', a: -6, b: 0 }];
+const regX = v => clamp((60.5 - v) / 67 * 100, 0, 100);
+function drawBV() {
+  const preco = Math.max(num('bv-preco'), 0.01), custo = Math.max(num('bv-custo'), 0), est = Math.max(num('bv-est'), 0), venda = Math.max(num('bv-venda'), 0.1), dias = Math.round(num('bv-dias'));
+  const dde = est / venda;
+  let idx = dias <= 0 ? 4 : dias > 45 ? -1 : BV.findIndex(f => dias >= f.a && dias <= f.b);
+  const antecipa = dias > 0 && dde > dias && idx < 3;
+  if (antecipa) idx += 1;
+  const d = idx >= 0 && idx < 4 ? BV[idx].d : 0;
+  const novo = idx === 4 ? 0 : d ? x7(preco * (1 - d)) : preco;
+  const risco = Math.max(0, Math.round(est - venda * Math.max(dias, 0)));
+  const fimEst = dias - dde;
+  const anc = x => x < 30 ? 'lft' : x > 70 ? 'rgt' : '';
+  const xh = regX(dias), xf = regX(fimEst);
+  $('#bv-reg').innerHTML = `<div class="mk t ${anc(xh)}" style="left:${xh}%">hoje · ${dias} dia${Math.abs(dias) === 1 ? '' : 's'} para vencer</div>`
+    + `<div class="regb">${regSeg.map((r, i) => `<div class="${i === idx + 1 ? 'on' : ''}" style="flex:${r.b - r.a + 1}">${r.l}</div>`).join('')}</div>`
+    + `<div class="regs num">${regSeg.map(r => `<div style="flex:${r.b - r.a + 1}">${r.a < 1 ? '≤ 0' : r.a + '–' + r.b}</div>`).join('')}</div>`
+    + `<div class="mk b ${anc(xf)}" style="left:${xf}%">${fimEst < 0 ? 'estoque passa do vencimento' : 'estoque zera aqui'}</div>`;
+  const faixaTxt = idx === -1 ? 'Sem desconto' : idx === 4 ? 'Retirar' : '−' + nf(d * 100) + '%';
+  $('#bv-tiles').innerHTML = [
+    ['Faixa aplicada', faixaTxt, antecipa ? 'antecipada pelo DDE' : idx === -1 ? 'monitorar' : 'pela data'],
+    ['Preço sugerido', idx === 4 ? '—' : brl(novo), idx === 4 ? 'registrar perda' : idx === -1 ? 'mantém o preço atual' : 'terminação ,X7'],
+    ['Em risco no ritmo atual', nf(risco) + ' un', 'custo de ' + brl(risco * custo, 0)],
+    ['Resultado por unidade', idx === 4 ? '—' : brl(novo - custo), idx === 4 ? '' : novo < custo ? 'abaixo do custo, contra perda total' : 'acima do custo'],
+  ].map(([a, b, c], i) => `<div><p>${a}</p><b class="${i === 2 && risco > 0 ? 'al' : ''}">${b}</b><em>${c}</em></div>`).join('');
+  $('#bv-find').textContent = dias <= 0
+    ? 'Produto vencido: sai da área de venda e entra como perda'
+    : `O estoque dura ${nf(dde, 0)} dias e o produto vence em ${dias}: ${antecipa ? 'a regra antecipa a remarcação para ' + faixaTxt : idx === -1 ? 'ainda sem desconto' : 'remarcação de ' + faixaTxt + ' pela data'}`;
+}
+['bv-preco', 'bv-custo', 'bv-est', 'bv-venda', 'bv-dias'].forEach(id => $('#' + id).addEventListener('input', drawBV));
+
+/* ---------- copiar */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copy],[data-copy-code]');
+  if (!b) return;
+  const txt = b.hasAttribute('data-copy') ? b.dataset.copy : b.closest('details').querySelector('code').textContent;
+  const old = b.textContent;
+  const done = m => { b.textContent = m; setTimeout(() => { b.textContent = old; }, 1600); };
+  try { navigator.clipboard.writeText(txt).then(() => done('Copiado'), () => done('Selecione e copie')); } catch (err) { done('Selecione e copie'); }
+});
+
+/* ---------- início */
+drawMx(); mFind();
+rFind();
+drawAbc(); aFind();
+drawPvmAll();
+$('#p-scen').scrollLeft = $('#p-scen').scrollWidth;
+drawIcTab();
+drawBV();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
